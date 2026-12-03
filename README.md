@@ -85,6 +85,27 @@ http://127.0.0.1:8000/admin/
 docker compose up -d
 ```
 
+## Client flow (pm_sponsorUserOperation)
+
+`pm_sponsorUserOperation(userOp, tokenAddress, chainId)` returns the full `paymasterAndData`
+(`0x` + paymaster address + token + mode + validUntil + fee + exchangeRate + signature, 176 bytes).
+Put it in the UserOp as-is; do not prepend the paymaster address.
+
+1. **First op of a wallet:** `execute(token, 0, approve(paymaster, amount), 0x0, 0x)`. While the
+   allowance is below the gas cost, this op is sponsored for free (mode FREE).
+2. **Every later op:** gas is paid in the token (mode GAS_ONLY). The paymaster takes the worst-case cost
+   during validation and refunds the unused part after execution, so the wallet needs
+   `allowance >= cost` and `balance >= cost + any token it transfers in the same op`.
+3. The signature covers the gas fields: estimate gas with a first `paymasterAndData`, then call
+   `pm_sponsorUserOperation` again with the final gas values, then sign the userOpHash.
+
+Error codes: `2` unsupported chain/token, `3` insufficient token, `4` unsupported callData,
+`5` paymaster not approved, `6` paymaster deposit too low, `7` exchange rate unavailable,
+`8` free op gas too high, `9` approve amount too small.
+
+Token rates come from CoinGecko (`coingeckoId` in `tokenSeed.json`, priced against the chain's native coin)
+or from a fixed `fixedRate` (tokens per 1 native coin) for testnet tokens without a market price.
+
 <!-- LICENSE -->
 ## License
 

@@ -1,17 +1,17 @@
 [
-	{
-  "model": "paymaster.ERC20ApprovedToken",
-  "fields": {
-    "name": "USDC",
-    "chains": {
-      "10": {
-        "address": "0x7F5c764cBc14f9669B88837ca1490cCa17c31607",
-        "decimals": 6,
-        "exchangeRateSource": "https://api.coingecko.com/api/v3/simple/token_price/optimistic-ethereum?contract_addresses=0x7f5c764cbc14f9669b88837ca1490cca17c31607&vs_currencies=eth",
-        "enabled": true
+  {
+    "model": "paymaster.ERC20ApprovedToken",
+    "fields": {
+      "name": "USDC",
+      "chains": {
+        "10": {
+          "address": "0x7F5c764cBc14f9669B88837ca1490cCa17c31607",
+          "decimals": 6,
+          "exchangeRateSource": "https://api.coingecko.com/api/v3/simple/token_price/optimistic-ethereum?contract_addresses=0x7f5c764cbc14f9669b88837ca1490cca17c31607&vs_currencies=eth",
+          "enabled": true
+        }
       }
     }
-  }
   },
   {
     "model": "paymaster.ERC20ApprovedToken",
@@ -41,8 +41,8 @@
         "80002": {
           "address": "0xF757Dd3123b69795d43cB6b58556b3c6786eAc13",
           "decimals": 9,
-          "exchangeRateSource": "https://api.coingecko.com/api/v3/simple/price?ids=beldex&vs_currencies=eth",
-          "enabled": true
+          "enabled": true,
+          "coingeckoId": "beldex"
         }
       }
     }
@@ -55,8 +55,8 @@
         "80002": {
           "address": "0x3Fcc9E5f80325dc425C6bB5252B0A9E336d19e61",
           "decimals": 9,
-          "exchangeRateSource": "https://api.coingecko.com/api/v3/simple/price?ids=beldex&vs_currencies=eth",
-          "enabled": true
+          "enabled": true,
+          "coingeckoId": "beldex"
         }
       }
     }
@@ -69,7 +69,20 @@
         "11155111": {
           "address": "0x6aFFb4A3a6cbb5C3c35fabEc497C81ca842b17D6",
           "decimals": 18,
-          "exchangeRateSource": "https://api.coingecko.com/api/v3/simple/price?ids=beldex&vs_currencies=eth",
+          "enabled": true,
+          "coingeckoId": "beldex"
+        }
+      }
+    }
+  },
+  {
+    "model": "paymaster.ERC20ApprovedToken",
+    "fields": {
+      "name": "BDX",
+      "chains": {
+        "97": {
+          "address": "0x405774B2f20202599BDEC69c4002614125Eac4C9",
+          "coingeckoId": "beldex",
           "enabled": true
         }
       }

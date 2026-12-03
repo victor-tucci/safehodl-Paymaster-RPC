@@ -134,7 +134,7 @@ class Operation(models.Model):
     maxFeePerGas = Uint256Field(default=0, validators=[MinValueValidator(0)])
     maxPriorityFeePerGas = Uint256Field(default=0, validators=[MinValueValidator(0)])
     paymasterAndData = HexField(max_length=200000, null=True, blank=True)
-    signature = HexField(max_length=65, null=True, blank=True)
+    signature = HexField(max_length=4000, null=True, blank=True)  # passkey (P-256/WebAuthn) signatures are far longer than 65 bytes
     status = models.CharField(max_length=200, null=True, blank=True)
 
 

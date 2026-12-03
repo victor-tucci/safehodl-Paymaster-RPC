@@ -28,18 +28,24 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = env('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = env.bool("DEBUG", default=False)
 
-# ALLOWED_HOSTS = ['127.0.0.1', '0.0.0.0', '10.0.2.2', 'localhost']
+ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["127.0.0.1", "0.0.0.0", "10.0.2.2", "localhost"])
 
-ALLOWED_HOSTS = ['*']
-
-CORS_ALLOW_ALL_ORIGINS = True
-CORS_ALLOWED_ORIGINS = [
-    "http://127.0.0.1:3000",  # Example: React frontend
+# Native mobile apps don't send CORS preflights; only browser clients need an allowed origin here.
+CORS_ALLOW_ALL_ORIGINS = env.bool("CORS_ALLOW_ALL_ORIGINS", default=False)
+CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[
+    "http://127.0.0.1:3000",
     "http://localhost:3000",
-    "https://safehodl.beldex.dev"
-]
+    "https://safehodl.beldex.dev",
+])
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "loggers": {"paymaster": {"handlers": ["console"], "level": env("LOG_LEVEL", default="INFO")}},
+}
 
 # Application definition
 
