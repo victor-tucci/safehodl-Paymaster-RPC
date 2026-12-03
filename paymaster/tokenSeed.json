@@ -83,6 +83,7 @@
         "97": {
           "address": "0x405774B2f20202599BDEC69c4002614125Eac4C9",
           "coingeckoId": "beldex",
+          "decimals": 9,
           "enabled": true
         }
       }
